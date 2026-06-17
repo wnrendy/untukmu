@@ -1,83 +1,1202 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Untukmu 🌻</title>
+  
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+          },
+          colors: {
+            brand: {
+              cream: '#FAF6F0',
+              gold: '#D4AF37',
+              softGold: '#E6C762',
+              blue: '#E0F2FE',
+              darkBlue: '#0F172A',
+            }
+          }
+        }
+      }
+    }
+  </script>
 
-<title>Untukmu 🌻</title>
+  <style>
+    /* Custom Styling & Premium Glassmorphism */
+    :root {
+      --gold-glow: 0 0 20px rgba(212, 175, 55, 0.4);
+      --soft-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.05);
+    }
 
-<style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Arial, sans-serif;
-}
+    body {
+      background-color: #FAF6F0;
+      color: #334155;
+      overflow-x: hidden;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
 
-body{
-    background:linear-gradient(135deg,#f8f9ff,#dcecff);
-    height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-}
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(212, 175, 55, 0.3);
+      border-radius: 10px;
+    }
 
-.container{
-    text-align:center;
-    max-width:600px;
-    padding:30px;
-}
+    /* Canvas Latar Belakang Partikel */
+    #bg-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
 
-h1{
-    margin-bottom:20px;
-    color:#333;
-}
+    /* Efek Glassmorphism Premium */
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: var(--soft-shadow);
+    }
 
-p{
-    margin-bottom:25px;
-    color:#555;
-    line-height:1.8;
-}
+    .glass-panel-dark {
+      background: rgba(15, 23, 42, 0.1);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
 
-button{
-    background:#4a90e2;
-    color:white;
-    border:none;
-    padding:15px 30px;
-    border-radius:10px;
-    cursor:pointer;
-    font-size:16px;
-}
+    /* Animasi Bersinar (Glow) */
+    .glow-gold {
+      box-shadow: var(--gold-glow);
+      animation: pulseGlow 2s infinite ease-in-out;
+    }
 
-button:hover{
-    opacity:.9;
-}
-</style>
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 15px rgba(212, 175, 55, 0.3); }
+      50% { box-shadow: 0 0 30px rgba(212, 175, 55, 0.6); }
+    }
+
+    /* Animasi Bunga Matahari Berputar di Loading */
+    @keyframes spinPulse {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(180deg) scale(1.1); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+    .loading-sunflower {
+      animation: spinPulse 3s infinite linear;
+    }
+
+    /* Efek Mengetik */
+    .typing-cursor::after {
+      content: '|';
+      animation: blink 0.8s step-end infinite;
+    }
+    @keyframes blink {
+      from, to { color: transparent; }
+      50% { color: #C5A880; }
+    }
+
+    /* Navigasi Progress Perjalanan */
+    .step-node.active {
+      background-color: #D4AF37;
+      box-shadow: var(--gold-glow);
+    }
+    .step-node.completed {
+      background-color: #38BDF8;
+      box-shadow: 0 0 15px rgba(56, 189, 248, 0.5);
+    }
+
+    /* Kontainer Permainan / Misi */
+    .misi-container {
+      min-height: 250px;
+      position: relative;
+    }
+
+    /* Desain Pintu 3D Misi 3 */
+    .door-wrapper {
+      perspective: 1000px;
+    }
+    .door-card {
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    .door-card.opened {
+      transform: rotateY(-110deg);
+    }
+
+    /* Amplop 3D Interaktif */
+    .envelope-container {
+      perspective: 1000px;
+      width: 100%;
+      max-width: 420px;
+      height: 280px;
+      position: relative;
+    }
+    .envelope {
+      width: 100%;
+      height: 100%;
+      background: #EEDEC9;
+      position: absolute;
+      bottom: 0;
+      border-radius: 4px 4px 12px 12px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+      transition: transform 0.8s;
+      transform-style: preserve-3d;
+    }
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 210px solid transparent;
+      border-right: 210px solid transparent;
+      border-top: 140px solid #E5D0B3;
+      transform-origin: top;
+      transition: transform 0.6s ease-in-out;
+      z-index: 3;
+    }
+    @media (max-width: 480px) {
+      .envelope-flap {
+        border-left-width: 168px;
+        border-right-width: 168px;
+        border-top-width: 112px;
+      }
+    }
+    .envelope.open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+    .envelope-paper {
+      position: absolute;
+      bottom: 10px;
+      left: 5%;
+      width: 90%;
+      height: 80%;
+      background: #FFFFFF;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 -5px 15px rgba(0,0,0,0.05);
+      transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 2;
+      overflow: hidden;
+    }
+    .envelope.open .envelope-paper {
+      transform: translateY(-120px) scale(1.05);
+      height: auto;
+      min-height: 380px;
+      z-index: 10;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+
+    /* Animasi Muncul Halus */
+    .fade-in {
+      animation: fadeIn 0.8s forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Floating elements */
+    .float-slow {
+      animation: floatEffect 6s infinite ease-in-out;
+    }
+    @keyframes floatEffect {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+    }
+  </style>
 </head>
+<body class="flex flex-col items-center justify-center min-h-screen relative px-4 py-8">
 
-<body>
+  <!-- Background Canvas untuk partikel mengalir yang magis -->
+  <canvas id="bg-canvas"></canvas>
 
-<div class="container">
+  <!-- BACKGROUND MUSIC & AUDIO -->
+  <audio id="bg-music" src="assets/rahasia-hati.mp3" loop></audio>
+  
+  <!-- Floating Audio Control (Kanan Atas) -->
+  <div class="fixed top-4 right-4 z-50">
+    <button id="btn-music" class="glass-panel text-slate-700 hover:text-brand-gold px-4 py-2.5 rounded-full text-xs font-semibold tracking-wide flex items-center gap-2 transition-all duration-300 hover:scale-105 active:scale-95 shadow-sm">
+      <span id="music-icon" class="text-base">🔊</span>
+      <span id="music-text">Nyalakan Musik</span>
+      <div id="music-wave" class="hidden flex items-end gap-0.5 h-3">
+        <div class="w-0.5 bg-brand-gold h-2 animate-bounce"></div>
+        <div class="w-0.5 bg-brand-gold h-3 animate-bounce" style="animation-delay: 0.15s"></div>
+        <div class="w-0.5 bg-brand-gold h-1.5 animate-bounce" style="animation-delay: 0.3s"></div>
+      </div>
+    </button>
+  </div>
 
-<h1>Halo 😊</h1>
+  <!-- ================= LOADING SCREEN ================= -->
+  <div id="loading-screen" class="fixed inset-0 z-50 bg-brand-cream flex flex-col items-center justify-center transition-opacity duration-1000">
+    <div class="text-center px-6">
+      <div class="text-6xl mb-6 inline-block loading-sunflower">🌻</div>
+      <h2 class="font-serif text-2xl md:text-3xl text-slate-800 font-semibold mb-2">Untukmu</h2>
+      <p class="text-slate-500 text-sm md:text-base tracking-wide mb-8 animate-pulse">Menyiapkan sesuatu yang spesial...</p>
+      
+      <!-- Progress Bar Minimalis -->
+      <div class="w-48 h-1 bg-amber-100 rounded-full mx-auto overflow-hidden">
+        <div id="loading-progress" class="h-full bg-brand-gold transition-all duration-300 rounded-full" style="width: 0%"></div>
+      </div>
+    </div>
+  </div>
 
-<p>
-Aku punya sesuatu untukmu.
-Tapi sebelum itu,
-ada beberapa misi kecil yang harus kamu selesaikan.
-</p>
+  <!-- ================= UTAMA / MAIN CONTENT WRAPPER ================= -->
+  <main id="main-content" class="w-full max-w-2xl relative z-10 opacity-0 transition-opacity duration-1000 hidden">
+    
+    <!-- PROGRESS BAR SYSTEM -->
+    <div id="navigation-progress" class="w-full max-w-md mx-auto mb-8 hidden">
+      <div class="glass-panel rounded-full px-4 py-3 flex items-center justify-between gap-1 relative overflow-hidden">
+        
+        <!-- Garis Penghubung Belakang -->
+        <div class="absolute top-1/2 left-8 right-8 h-0.5 bg-slate-200 -translate-y-1/2 z-0"></div>
+        <!-- Garis Progress Aktif -->
+        <div id="progress-line" class="absolute top-1/2 left-8 h-0.5 bg-brand-gold -translate-y-1/2 z-0 transition-all duration-500" style="width: 0%"></div>
 
-<button onclick="mulaiGame()">
-Mulai Perjalanan
-</button>
+        <!-- Node 1: Mulai -->
+        <div class="flex flex-col items-center relative z-10">
+          <div id="step-1" class="step-node w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-bold text-white bg-slate-300 transition-all duration-500">1</div>
+          <span class="text-[10px] text-slate-500 mt-1 font-medium">Mulai</span>
+        </div>
 
-</div>
+        <!-- Node 2: Cahaya -->
+        <div class="flex flex-col items-center relative z-10">
+          <div id="step-2" class="step-node w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-bold text-white bg-slate-300 transition-all duration-500">2</div>
+          <span class="text-[10px] text-slate-500 mt-1 font-medium">Cahaya</span>
+        </div>
 
-<script>
-function mulaiGame(){
-    alert("Misi pertama akan dimulai 😊");
-}
-</script>
+        <!-- Node 3: Harapan -->
+        <div class="flex flex-col items-center relative z-10">
+          <div id="step-3" class="step-node w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-bold text-white bg-slate-300 transition-all duration-500">3</div>
+          <span class="text-[10px] text-slate-500 mt-1 font-medium">Harapan</span>
+        </div>
 
+        <!-- Node 4: Pintu -->
+        <div class="flex flex-col items-center relative z-10">
+          <div id="step-4" class="step-node w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-bold text-white bg-slate-300 transition-all duration-500">4</div>
+          <span class="text-[10px] text-slate-500 mt-1 font-medium">Pintu</span>
+        </div>
+
+        <!-- Node 5: Hadiah -->
+        <div class="flex flex-col items-center relative z-10">
+          <div id="step-5" class="step-node w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-bold text-white bg-slate-300 transition-all duration-500">5</div>
+          <span class="text-[10px] text-slate-500 mt-1 font-medium">Hadiah</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ================= HALAMAN 1: PEMBUKA ================= -->
+    <section id="section-opening" class="glass-panel rounded-3xl p-8 md:p-12 text-center relative overflow-hidden flex flex-col items-center justify-center min-h-[400px]">
+      <div class="text-5xl mb-6 float-slow">🌻</div>
+      <div class="min-h-[140px] flex items-center justify-center w-full">
+        <h1 id="typing-text" class="font-serif text-xl md:text-2xl text-slate-800 leading-relaxed font-semibold max-w-md text-center typing-cursor"></h1>
+      </div>
+      <button id="btn-start" class="opacity-0 translate-y-4 transition-all duration-700 bg-slate-800 text-white hover:bg-brand-gold hover:text-slate-900 px-8 py-3.5 rounded-full text-sm font-medium tracking-wide shadow-md hover:shadow-lg hover:scale-105 active:scale-95 focus:outline-none flex items-center gap-2 mt-4">
+        Mulai Perjalanan
+        <span>✨</span>
+      </button>
+    </section>
+
+    <!-- ================= HALAMAN 2: MISI 1 (CARI CAHAYA) ================= -->
+    <section id="section-misi-1" class="glass-panel rounded-3xl p-8 md:p-10 text-center relative overflow-hidden hidden">
+      <div class="mb-4">
+        <span class="inline-block bg-amber-50 text-brand-gold text-xs px-3 py-1 rounded-full border border-amber-200/40 font-semibold tracking-wider uppercase">Misi 1</span>
+      </div>
+      <h2 class="font-serif text-2xl text-slate-800 mb-2">Cari Secercah Cahaya</h2>
+      <p class="text-slate-500 text-xs md:text-sm max-w-md mx-auto mb-8">
+        Di antara kegelapan atau kebingungan, selalu ada satu titik terang. Temukan lingkaran yang paling bercahaya lembut di bawah ini.
+      </p>
+
+      <!-- Grid Lingkaran -->
+      <div class="misi-container flex items-center justify-center">
+        <div id="light-grid" class="grid grid-cols-5 gap-3 md:gap-4 max-w-sm mx-auto">
+          <!-- Diisi secara dinamis oleh JS -->
+        </div>
+      </div>
+
+      <!-- Pesan Sukses Misi 1 -->
+      <div id="misi-1-success" class="hidden mt-6 text-center animate-bounce">
+        <p class="text-brand-gold font-medium text-sm md:text-base">✨ Hebat sekali! Kamu berhasil.</p>
+        <p class="text-slate-600 text-xs md:text-sm mt-1">Bahkan di hari yang paling gelap, selalu ada sedikit cahaya jika kita mencari.</p>
+      </div>
+    </section>
+
+    <!-- ================= HALAMAN 3: MISI 2 (TANGKAP HARAPAN) ================= -->
+    <section id="section-misi-2" class="glass-panel rounded-3xl p-8 md:p-10 text-center relative overflow-hidden hidden">
+      <div class="mb-4">
+        <span class="inline-block bg-sky-50 text-sky-500 text-xs px-3 py-1 rounded-full border border-sky-100 font-semibold tracking-wider uppercase">Misi 2</span>
+      </div>
+      <h2 class="font-serif text-2xl text-slate-800 mb-2">Tangkap Harapan</h2>
+      <p class="text-slate-500 text-xs md:text-sm max-w-md mx-auto mb-4">
+        Ada beberapa kalimat baik yang beterbangan lembut. Tangkap semua bintang (<span class="text-amber-500">⭐</span>) untuk mengumpulkannya.
+      </p>
+      
+      <!-- Counter Bintang -->
+      <div class="text-xs text-slate-400 mb-4">
+        Terkumpul: <span id="star-count" class="font-bold text-slate-800 text-sm">0</span> / 5 Bintang
+      </div>
+
+      <!-- Area Bintang Melayang -->
+      <div id="star-field" class="misi-container w-full h-[280px] bg-white/40 border border-slate-100 rounded-2xl overflow-hidden relative shadow-inner">
+        <!-- Diisi secara dinamis oleh JS -->
+      </div>
+      
+      <!-- Toast/Pesan Pop-up Motivasi ketika Bintang Diklik -->
+      <div id="toast-container" class="fixed bottom-4 left-1/2 transform -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none"></div>
+    </section>
+
+    <!-- ================= HALAMAN 4: MISI 3 (PILIH PINTU) ================= -->
+    <section id="section-misi-3" class="glass-panel rounded-3xl p-8 md:p-10 text-center relative overflow-hidden hidden">
+      <div class="mb-4">
+        <span class="inline-block bg-purple-50 text-purple-500 text-xs px-3 py-1 rounded-full border border-purple-100 font-semibold tracking-wider uppercase">Misi 3</span>
+      </div>
+      <h2 class="font-serif text-2xl text-slate-800 mb-2">Pilih Sebuah Pintu</h2>
+      <p class="text-slate-500 text-xs md:text-sm max-w-md mx-auto mb-10">
+        Ketuk salah satu pintu di bawah ini untuk melihat pesan khusus yang disiapkan semesta untuk harimu.
+      </p>
+
+      <!-- 3 Pintu Elegan -->
+      <div class="grid grid-cols-3 gap-4 max-w-md mx-auto mb-8">
+        <!-- Pintu 1 -->
+        <div class="flex flex-col items-center">
+          <div onclick="openDoor(1)" class="door-wrapper w-full max-w-[100px] aspect-[1/2] bg-amber-50/50 border border-amber-200/50 rounded-t-full cursor-pointer relative shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+            <div id="door-panel-1" class="door-card absolute inset-0 bg-[#E5D0B3] border-2 border-[#D5C2A5] rounded-t-full p-2 flex flex-col justify-between origin-left duration-700">
+              <div class="w-2 h-12 bg-[#C5B194] mx-auto rounded-full mt-4"></div>
+              <!-- Kenop Pintu Emas -->
+              <div class="absolute right-2 top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-yellow-600 border border-yellow-400"></div>
+            </div>
+            <!-- Bagian Dalam Pintu -->
+            <div class="absolute inset-0 flex items-center justify-center p-2 text-center text-[10px] text-slate-700 font-serif font-medium bg-white/80 rounded-t-full -z-10 select-none">
+              🔑
+            </div>
+          </div>
+          <span class="text-xs text-slate-500 mt-3 font-medium">Pintu Pertama</span>
+        </div>
+
+        <!-- Pintu 2 -->
+        <div class="flex flex-col items-center">
+          <div onclick="openDoor(2)" class="door-wrapper w-full max-w-[100px] aspect-[1/2] bg-amber-50/50 border border-amber-200/50 rounded-t-full cursor-pointer relative shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+            <div id="door-panel-2" class="door-card absolute inset-0 bg-[#E5D0B3] border-2 border-[#D5C2A5] rounded-t-full p-2 flex flex-col justify-between origin-left duration-700">
+              <div class="w-2 h-12 bg-[#C5B194] mx-auto rounded-full mt-4"></div>
+              <div class="absolute right-2 top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-yellow-600 border border-yellow-400"></div>
+            </div>
+            <div class="absolute inset-0 flex items-center justify-center p-2 text-center text-[10px] text-slate-700 font-serif font-medium bg-white/80 rounded-t-full -z-10 select-none">
+              🔑
+            </div>
+          </div>
+          <span class="text-xs text-slate-500 mt-3 font-medium">Pintu Kedua</span>
+        </div>
+
+        <!-- Pintu 3 -->
+        <div class="flex flex-col items-center">
+          <div onclick="openDoor(3)" class="door-wrapper w-full max-w-[100px] aspect-[1/2] bg-amber-50/50 border border-amber-200/50 rounded-t-full cursor-pointer relative shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+            <div id="door-panel-3" class="door-card absolute inset-0 bg-[#E5D0B3] border-2 border-[#D5C2A5] rounded-t-full p-2 flex flex-col justify-between origin-left duration-700">
+              <div class="w-2 h-12 bg-[#C5B194] mx-auto rounded-full mt-4"></div>
+              <div class="absolute right-2 top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-yellow-600 border border-yellow-400"></div>
+            </div>
+            <div class="absolute inset-0 flex items-center justify-center p-2 text-center text-[10px] text-slate-700 font-serif font-medium bg-white/80 rounded-t-full -z-10 select-none">
+              🔑
+            </div>
+          </div>
+          <span class="text-xs text-slate-500 mt-3 font-medium">Pintu Ketiga</span>
+        </div>
+      </div>
+
+      <!-- Overlay Kutipan Pintu Terpilih -->
+      <div id="door-quote-container" class="hidden mt-4 p-4 bg-amber-50/60 border border-amber-100 rounded-2xl animate-pulse">
+        <p class="text-brand-gold text-xs font-semibold uppercase tracking-widest mb-1">Pintu Terbuka 🚪</p>
+        <p id="door-quote-text" class="text-slate-700 text-sm md:text-base font-medium font-serif italic max-w-md mx-auto"></p>
+      </div>
+    </section>
+
+    <!-- ================= HALAMAN 5: FINAL SCENE ================= -->
+    <section id="section-final" class="glass-panel rounded-3xl p-8 md:p-12 text-center relative overflow-hidden hidden flex flex-col items-center justify-center min-h-[380px]">
+      <div class="text-5xl mb-6 float-slow">🌟</div>
+      <h2 class="font-serif text-2xl md:text-3xl text-slate-800 mb-3 font-semibold px-4">Kadang hidup sudah cukup sulit.</h2>
+      <p class="text-slate-500 text-sm md:text-base mb-8 px-4 max-w-md">
+        Jadi hari ini tidak ada tantangan berat atau rintangan yang harus kamu lawan. Di sini hanya ada kedamaian untukmu.
+      </p>
+      <button id="btn-open-gift" class="glow-gold bg-brand-gold text-slate-900 px-10 py-4 rounded-full text-base font-semibold shadow-lg hover:bg-brand-softGold hover:scale-105 active:scale-95 transition-all duration-300 flex items-center gap-3">
+        <span>Buka Hadiah</span>
+        <span class="animate-bounce">🎁</span>
+      </button>
+    </section>
+
+    <!-- ================= HALAMAN 6: HADIAH (AMPLOP SURAT) ================= -->
+    <section id="section-hadiah" class="flex flex-col items-center justify-center hidden">
+      <div class="envelope-container flex items-center justify-center mb-12">
+        <div id="the-envelope" class="envelope cursor-pointer group" onclick="triggerLetterOpen()">
+          <!-- Lipatan Atas Amplop -->
+          <div class="envelope-flap"></div>
+          
+          <!-- Saku Depan Elegan -->
+          <div class="absolute bottom-0 inset-x-0 h-[60%] bg-[#E8D4BB] rounded-b-lg shadow-inner z-20 flex items-center justify-center">
+            <span class="text-xs font-serif text-slate-700 bg-white/60 px-4 py-1.5 rounded-full border border-[#D9C4A9] group-hover:scale-105 transition-transform duration-300">Sentuh untuk Membuka 🌻</span>
+          </div>
+
+          <!-- Kertas Surat di Dalam -->
+          <div id="the-paper" class="envelope-paper shadow-md">
+            <div class="flex justify-between items-center border-b border-amber-100 pb-2 mb-4">
+              <span class="font-serif text-[11px] text-slate-400 italic">Untukmu yang sedang berjuang</span>
+              <span class="text-amber-500 text-xs">🌻</span>
+            </div>
+            
+            <!-- Isi Surat Yang Ditgetik Secara Dinamis -->
+            <div class="h-64 overflow-y-auto pr-1">
+              <p id="letter-content" class="text-xs md:text-sm text-slate-700 leading-relaxed font-sans text-left typing-cursor"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tombol Senyum (Akan muncul setelah surat selesai diketik) -->
+      <button id="btn-smile" class="hidden glass-panel text-slate-800 hover:text-brand-gold hover:border-brand-gold/60 px-8 py-3.5 rounded-full text-sm font-semibold tracking-wide shadow-md hover:shadow-lg hover:scale-105 active:scale-95 transition-all duration-300 flex items-center gap-2 mb-12 animate-bounce">
+        Klik Jika Kamu Tersenyum 😊
+      </button>
+
+      <!-- Pesan Penutup & Alhamdulillah -->
+      <div id="final-blessing" class="hidden text-center glass-panel rounded-2xl p-6 md:p-8 max-w-md w-full mb-12 fade-in">
+        <h3 class="font-serif text-xl md:text-2xl text-slate-800 mb-2 font-semibold">Alhamdulillah ✨</h3>
+        <p class="text-slate-500 text-xs md:text-sm leading-relaxed">
+          Semoga senyum itu selalu ada di wajahmu, dan semoga hari-harimu ke depan senantiasa dipenuhi oleh banyak hal baik, keberkahan, serta ketenangan hati.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= CANVAS UNTUK EFEK CELEBRATION (CONFETTI & HEARTS) ================= -->
+  <canvas id="celebration-canvas" class="fixed inset-0 pointer-events-none z-40 hidden"></canvas>
+
+  <script>
+    /* ================= PENGATURAN DATA PENERIMA & PENGIRIM ================= */
+    const receiverName = "Kamu"; 
+    const senderName = "Rendy";
+
+    /* ================= STATE UTAMA WEBSITE ================= */
+    let currentStep = 1;
+    const totalSteps = 5;
+    let particles = [];
+    let celebrationParticles = [];
+    let starsCaught = 0;
+    const phrases = [
+      "Kamu hebat",
+      "Jangan menyerah",
+      "Aku percaya padamu",
+      "Pelan-pelan saja",
+      "Tetap semangat"
+    ];
+
+    /* ================= KOMPONEN AUDIO ================= */
+    const bgMusic = document.getElementById('bg-music');
+    const btnMusic = document.getElementById('btn-music');
+    const musicIcon = document.getElementById('music-icon');
+    const musicText = document.getElementById('music-text');
+    const musicWave = document.getElementById('music-wave');
+
+    let isPlaying = false;
+
+    // Fungsi Toggle Musik
+    function toggleMusic() {
+      if (isPlaying) {
+        bgMusic.pause();
+        musicIcon.innerHTML = '🔇';
+        musicText.textContent = 'Mati';
+        musicWave.classList.add('hidden');
+        isPlaying = false;
+      } else {
+        bgMusic.play().then(() => {
+          musicIcon.innerHTML = '🔊';
+          musicText.textContent = 'Musik';
+          musicWave.classList.remove('hidden');
+          isPlaying = true;
+        }).catch(err => {
+          console.log("Menunggu interaksi pengguna untuk audio.");
+        });
+      }
+    }
+
+    btnMusic.addEventListener('click', toggleMusic);
+
+    /* ================= 1. RUNNING THE LOADING SCREEN ================= */
+    window.addEventListener('load', () => {
+      const progressEl = document.getElementById('loading-progress');
+      let currentProgress = 0;
+      
+      const interval = setInterval(() => {
+        currentProgress += Math.floor(Math.random() * 15) + 5;
+        if (currentProgress >= 100) {
+          currentProgress = 100;
+          clearInterval(interval);
+          
+          // Memudarkan loading screen
+          setTimeout(() => {
+            const loader = document.getElementById('loading-screen');
+            loader.style.opacity = '0';
+            
+            // Tampilkan menu utama
+            const main = document.getElementById('main-content');
+            main.classList.remove('hidden');
+            setTimeout(() => {
+              main.style.opacity = '1';
+              loader.classList.add('hidden');
+              // Mulai teks pembuka
+              startOpeningSequence();
+            }, 100);
+          }, 600);
+        }
+        progressEl.style.width = `${currentProgress}%`;
+      }, 100);
+    });
+
+    /* ================= 2. PARTIKEL BEBAS LATAR BELAKANG (CANVAS) ================= */
+    const canvas = document.getElementById('bg-canvas');
+    const ctx = canvas.getContext('2d');
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    // Kelas Partikel Background Emas
+    class Particle {
+      constructor() {
+        this.reset();
+        this.y = Math.random() * canvas.height;
+      }
+      reset() {
+        this.x = Math.random() * canvas.width;
+        this.y = canvas.height + 10;
+        this.size = Math.random() * 3.5 + 0.8;
+        this.speedY = Math.random() * 0.4 + 0.1;
+        this.speedX = (Math.random() - 0.5) * 0.2;
+        this.alpha = Math.random() * 0.5 + 0.1;
+        this.decay = Math.random() * 0.002 + 0.001;
+      }
+      update() {
+        this.y -= this.speedY;
+        this.x += this.speedX;
+        if (this.y < -10) {
+          this.reset();
+        }
+      }
+      draw() {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(212, 175, 55, ${this.alpha})`;
+        ctx.shadowBlur = 8;
+        ctx.shadowColor = '#D4AF37';
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    // Inisialisasi partikel
+    const particleCount = Math.min(60, Math.floor(window.innerWidth / 15));
+    for (let i = 0; i < particleCount; i++) {
+      particles.push(new Particle());
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    /* ================= 3. HALAMAN PEMBUKA - EFEK MENGETIK ================= */
+    const openingTexts = [
+      "Halo...",
+      "Aku punya sesuatu untukmu.",
+      "Tapi sebelum itu...",
+      "Ada beberapa misi kecil yang harus kamu selesaikan 😊"
+    ];
+    let openingIndex = 0;
+
+    function startOpeningSequence() {
+      const typingEl = document.getElementById('typing-text');
+      const startBtn = document.getElementById('btn-start');
+      
+      function typeLine(index) {
+        if (index >= openingTexts.length) {
+          // Menampilkan tombol Mulai Perjalanan
+          typingEl.classList.remove('typing-cursor');
+          startBtn.classList.remove('opacity-0', 'translate-y-4');
+          startBtn.classList.add('fade-in');
+          return;
+        }
+
+        let line = openingTexts[index];
+        let charIndex = 0;
+        typingEl.innerHTML = "";
+        
+        const typingInterval = setInterval(() => {
+          typingEl.innerHTML += line.charAt(charIndex);
+          charIndex++;
+          if (charIndex >= line.length) {
+            clearInterval(typingInterval);
+            setTimeout(() => {
+              // Hapus dan ganti ke baris berikutnya, kecuali baris terakhir
+              if (index < openingTexts.length - 1) {
+                fadeTextOut(() => {
+                  typeLine(index + 1);
+                });
+              } else {
+                typeLine(index + 1);
+              }
+            }, 1800);
+          }
+        }, 65);
+      }
+
+      function fadeTextOut(callback) {
+        typingEl.style.transition = 'opacity 0.5s';
+        typingEl.style.opacity = '0';
+        setTimeout(() => {
+          typingEl.style.opacity = '1';
+          callback();
+        }, 500);
+      }
+
+      typeLine(0);
+    }
+
+    // Navigasi Mulai ke Misi 1
+    document.getElementById('btn-start').addEventListener('click', () => {
+      // Nyalakan musik otomatis jika diizinkan browser
+      if (!isPlaying) {
+        toggleMusic();
+      }
+      
+      // Transisi ke Misi 1
+      transitionSection('section-opening', 'section-misi-1');
+      document.getElementById('navigation-progress').classList.remove('hidden');
+      document.getElementById('navigation-progress').classList.add('fade-in');
+      
+      // Update Step ke 2
+      updateProgress(2);
+      setupMisi1();
+    });
+
+
+    /* ================= 4. PENGELOLA TRANSISI SECTION & PROGRESS ================= */
+    function transitionSection(fromId, toId) {
+      const fromEl = document.getElementById(fromId);
+      const toEl = document.getElementById(toId);
+
+      fromEl.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+      fromEl.style.opacity = '0';
+      fromEl.style.transform = 'translateY(-10px)';
+
+      setTimeout(() => {
+        fromEl.classList.add('hidden');
+        toEl.classList.remove('hidden');
+        toEl.style.opacity = '0';
+        toEl.style.transform = 'translateY(15px)';
+        
+        setTimeout(() => {
+          toEl.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+          toEl.style.opacity = '1';
+          toEl.style.transform = 'translateY(0)';
+        }, 50);
+      }, 400);
+    }
+
+    function updateProgress(step) {
+      currentStep = step;
+      const progressLine = document.getElementById('progress-line');
+      
+      // Update persentase baris penghubung
+      const percentage = ((step - 1) / (totalSteps - 1)) * 100;
+      progressLine.style.width = `${percentage}%`;
+
+      // Update warna node
+      for (let i = 1; i <= totalSteps; i++) {
+        const node = document.getElementById(`step-${i}`);
+        if (i < step) {
+          node.classList.add('completed');
+          node.classList.remove('active');
+          node.innerHTML = '✓';
+        } else if (i === step) {
+          node.classList.add('active');
+          node.classList.remove('completed');
+          node.innerHTML = `${i}`;
+        } else {
+          node.classList.remove('active', 'completed');
+          node.innerHTML = `${i}`;
+        }
+      }
+    }
+
+
+    /* ================= 5. MISI 1 - CARI CAHAYA ================= */
+    function setupMisi1() {
+      const grid = document.getElementById('light-grid');
+      grid.innerHTML = "";
+      
+      // 20 Lingkaran, 1 di antaranya bercahaya emas
+      const targetIndex = Math.floor(Math.random() * 20);
+
+      for (let i = 0; i < 20; i++) {
+        const item = document.createElement('div');
+        item.className = "w-12 h-12 md:w-14 md:h-14 rounded-full transition-all duration-300 cursor-pointer flex items-center justify-center";
+        
+        if (i === targetIndex) {
+          // Lingkaran bercahaya
+          item.className += " bg-amber-100 border border-brand-gold glow-gold text-amber-500 text-sm";
+          item.innerHTML = "✨";
+          item.onclick = function() {
+            successMisi1(item);
+          };
+        } else {
+          // Lingkaran biasa
+          item.className += " bg-slate-200/50 hover:bg-slate-300/40 border border-slate-300/20";
+          item.onclick = function() {
+            // Efek goyang halus jika salah klik
+            item.classList.add('translate-y-1', 'bg-red-50');
+            setTimeout(() => {
+              item.classList.remove('translate-y-1', 'bg-red-50');
+            }, 200);
+          };
+        }
+        grid.appendChild(item);
+      }
+    }
+
+    function successMisi1(element) {
+      // Menonaktifkan klik lain
+      const cells = document.querySelectorAll('#light-grid div');
+      cells.forEach(c => c.onclick = null);
+
+      element.classList.add('scale-125', 'bg-amber-300');
+      document.getElementById('misi-1-success').classList.remove('hidden');
+
+      setTimeout(() => {
+        // Transisi ke Misi 2
+        transitionSection('section-misi-1', 'section-misi-2');
+        updateProgress(3);
+        setupMisi2();
+      }, 3000);
+    }
+
+
+    /* ================= 6. MISI 2 - TANGKAP HARAPAN ================= */
+    let starFieldWidth = 0;
+    let starFieldHeight = 0;
+    const starsData = [];
+
+    function setupMisi2() {
+      const field = document.getElementById('star-field');
+      field.innerHTML = "";
+      starsCaught = 0;
+      document.getElementById('star-count').textContent = starsCaught;
+
+      starFieldWidth = field.clientWidth;
+      starFieldHeight = field.clientHeight;
+
+      // Buat 5 Bintang melayang secara programmatic
+      for (let i = 0; i < 5; i++) {
+        const star = document.createElement('div');
+        star.className = "absolute text-2xl cursor-pointer select-none transition-transform duration-200 hover:scale-125 filter drop-shadow-md";
+        star.innerHTML = "⭐";
+        star.style.left = `${Math.random() * (starFieldWidth - 40) + 10}px`;
+        star.style.top = `${Math.random() * (starFieldHeight - 40) + 10}px`;
+        
+        field.appendChild(star);
+
+        const starObj = {
+          element: star,
+          x: parseFloat(star.style.left),
+          y: parseFloat(star.style.top),
+          speedX: (Math.random() * 0.8 + 0.3) * (Math.random() > 0.5 ? 1 : -1),
+          speedY: (Math.random() * 0.8 + 0.3) * (Math.random() > 0.5 ? 1 : -1)
+        };
+
+        star.onclick = (e) => catchStar(starObj, e);
+        starsData.push(starObj);
+      }
+
+      requestAnimationFrame(moveStars);
+    }
+
+    // Gerakan bintang memantul di dalam dinding
+    function moveStars() {
+      if (currentStep !== 3) return; // Hentikan loop jika tidak sedang di Misi 2
+
+      const field = document.getElementById('star-field');
+      starFieldWidth = field.clientWidth;
+      starFieldHeight = field.clientHeight;
+
+      starsData.forEach(star => {
+        if (!star.element.parentNode) return;
+
+        star.x += star.speedX;
+        star.y += star.speedY;
+
+        // Cek Batas X
+        if (star.x <= 0 || star.x >= starFieldWidth - 30) {
+          star.speedX *= -1;
+          star.x = Math.max(0, Math.min(star.x, starFieldWidth - 30));
+        }
+
+        // Cek Batas Y
+        if (star.y <= 0 || star.y >= starFieldHeight - 30) {
+          star.speedY *= -1;
+          star.y = Math.max(0, Math.min(star.y, starFieldHeight - 30));
+        }
+
+        star.element.style.left = `${star.x}px`;
+        star.element.style.top = `${star.y}px`;
+      });
+
+      requestAnimationFrame(moveStars);
+    }
+
+    function catchStar(star, event) {
+      // Hapus bintang
+      star.element.style.transform = 'scale(0)';
+      setTimeout(() => {
+        if (star.element.parentNode) {
+          star.element.parentNode.removeChild(star.element);
+        }
+      }, 200);
+
+      // Trigger sparkle efek visual kecil
+      createSparkle(event.clientX, event.clientY);
+
+      // Tampilkan kalimat motivasi (Toast)
+      showMotivasiToast(phrases[starsCaught]);
+
+      starsCaught++;
+      document.getElementById('star-count').textContent = starsCaught;
+
+      if (starsCaught >= 5) {
+        setTimeout(() => {
+          // Lanjut ke Misi 3
+          transitionSection('section-misi-2', 'section-misi-3');
+          updateProgress(4);
+        }, 1500);
+      }
+    }
+
+    // Toast Motivasi Mengapung Halus
+    function showMotivasiToast(msg) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = "bg-white/90 text-slate-800 border border-amber-100 font-serif italic text-xs md:text-sm px-6 py-3 rounded-full shadow-lg backdrop-blur-md transform translate-y-4 opacity-0 transition-all duration-500 text-center";
+      toast.innerHTML = `💌 &nbsp; "${msg}"`;
+      
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.classList.remove('translate-y-4', 'opacity-0');
+        toast.classList.add('translate-y-0', 'opacity-100');
+      }, 50);
+
+      setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y--4', 'opacity-0');
+        setTimeout(() => {
+          if (toast.parentNode) container.removeChild(toast);
+        }, 500);
+      }, 2800);
+    }
+
+    // Sparkle mini mengapung saat menyentuh bintang
+    function createSparkle(x, y) {
+      for (let i = 0; i < 8; i++) {
+        const sparkle = document.createElement('div');
+        sparkle.className = "fixed pointer-events-none text-amber-500 text-xs z-50";
+        sparkle.innerHTML = "✨";
+        sparkle.style.left = `${x}px`;
+        sparkle.style.top = `${y}px`;
+        document.body.appendChild(sparkle);
+
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 4 + 2;
+        let pX = x;
+        let pY = y;
+        let alpha = 1;
+
+        const anim = setInterval(() => {
+          pX += Math.cos(angle) * speed;
+          pY += Math.sin(angle) * speed;
+          alpha -= 0.05;
+          sparkle.style.left = `${pX}px`;
+          sparkle.style.top = `${pY}px`;
+          sparkle.style.opacity = alpha;
+
+          if (alpha <= 0) {
+            clearInterval(anim);
+            if (sparkle.parentNode) document.body.removeChild(sparkle);
+          }
+        }, 30);
+      }
+    }
+
+
+    /* ================= 7. MISI 3 - PILIH PINTU ================= */
+    const doorQuotes = {
+      1: "Tidak semua jalan itu mudah, tapi kamu sudah berjuang dan berjalan sejauh ini dengan sangat mengagumkan.",
+      2: "Kamu jauh lebih kuat, lebih tangguh, dan lebih berharga daripada apa pun yang sedang kamu khawatirkan.",
+      3: "Tarik napas dalam-dalam... Ada banyak hal baik dan kejutan bahagia yang sedang menunggumu di depan."
+    };
+
+    function openDoor(doorId) {
+      // Cegah klik berulang
+      const doors = document.querySelectorAll('.door-card');
+      doors.forEach((d, idx) => {
+        if (idx + 1 === doorId) {
+          d.classList.add('opened');
+        }
+      });
+
+      // Munculkan kutipan khusus pintu tersebut
+      const quoteEl = document.getElementById('door-quote-text');
+      const container = document.getElementById('door-quote-container');
+      
+      quoteEl.textContent = doorQuotes[doorId];
+      container.classList.remove('hidden');
+
+      setTimeout(() => {
+        // Transisi ke Final Scene
+        transitionSection('section-misi-3', 'section-final');
+        updateProgress(5);
+      }, 4000);
+    }
+
+
+    /* ================= 8. FINAL SCENE KE HADIAH (AMPLOP) ================= */
+    document.getElementById('btn-open-gift').addEventListener('click', () => {
+      transitionSection('section-final', 'section-hadiah');
+      // Sembunyikan progress bar agar lebih khusyuk membaca
+      document.getElementById('navigation-progress').style.opacity = '0';
+      setTimeout(() => {
+        document.getElementById('navigation-progress').classList.add('hidden');
+      }, 400);
+    });
+
+
+    /* ================= 9. ANIMASI MEMBUKA SURAT & EFEK KETIK ================= */
+    let letterOpened = false;
+
+    function triggerLetterOpen() {
+      if (letterOpened) return;
+      letterOpened = true;
+
+      const envelope = document.getElementById('the-envelope');
+      envelope.classList.add('open');
+
+      // Tampilkan teks surat setelah lipatan terbuka
+      setTimeout(() => {
+        typeLetter();
+      }, 1200);
+    }
+
+    const rawLetterText = `Assalamu'alaikum, [receiverName].
+
+Aku hanya ingin mengingatkan bahwa kamu tidak harus selalu terlihat kuat.
+
+Jika hari ini terasa berat, semoga Allah memberikan ketenangan.
+Jika ada hal yang sedang kamu perjuangkan, semoga dipermudah jalannya.
+Jika ada doa yang belum terjawab, semoga Allah sedang menyiapkan waktu terbaik.
+
+Terima kasih sudah bertahan sampai hari ini.
+Tetap jaga kesehatan, jangan lupa makan, dan jangan terlalu keras pada dirimu sendiri.
+
+Aku ikut mendoakanmu dari jauh.
+
+Salam hangat,
+[senderName]
+🤍`;
+
+    function typeLetter() {
+      // Mempersiapkan variabel isi surat
+      let processedText = rawLetterText
+        .replace("[receiverName]", receiverName)
+        .replace("[senderName]", senderName);
+
+      const letterContentEl = document.getElementById('letter-content');
+      let i = 0;
+      letterContentEl.innerHTML = "";
+
+      const typingSpeed = 60; // milidetik per karakter
+
+      const typeInterval = setInterval(() => {
+        // Mendukung line-break dengan tag <br>
+        if (processedText.charAt(i) === '\n') {
+          letterContentEl.innerHTML += "<br>";
+        } else {
+          letterContentEl.innerHTML += processedText.charAt(i);
+        }
+        
+        // Auto scroll ke bawah di dalam amplop
+        const parent = letterContentEl.parentNode;
+        parent.scrollTop = parent.scrollHeight;
+
+        i++;
+        if (i >= processedText.length) {
+          clearInterval(typeInterval);
+          letterContentEl.classList.remove('typing-cursor');
+          
+          // Tampilkan tombol senyum
+          setTimeout(() => {
+            const btnSmile = document.getElementById('btn-smile');
+            btnSmile.classList.remove('hidden');
+            btnSmile.classList.add('fade-in');
+          }, 1000);
+        }
+      }, typingSpeed);
+    }
+
+
+    /* ================= 10. CELEBRATION (CONFETTI, HEARTS, SPARKLES) ================= */
+    const celebCanvas = document.getElementById('celebration-canvas');
+    const cctx = celebCanvas.getContext('2d');
+
+    function resizeCelebCanvas() {
+      celebCanvas.width = window.innerWidth;
+      celebCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCelebCanvas);
+    resizeCelebCanvas();
+
+    class CelebParticle {
+      constructor(type) {
+        this.type = type; // 'confetti' atau 'heart'
+        this.x = Math.random() * celebCanvas.width;
+        this.y = celebCanvas.height + 20;
+        this.size = Math.random() * 8 + 6;
+        this.speedY = Math.random() * -5 - 3;
+        this.speedX = (Math.random() - 0.5) * 3;
+        this.color = this.getRandomColor();
+        this.rotation = Math.random() * 360;
+        this.rotSpeed = (Math.random() - 0.5) * 5;
+        this.opacity = 1;
+      }
+      getRandomColor() {
+        const colors = [
+          '#FFC0CB', '#FFB7C5', '#FF69B4', // Pink
+          '#FEE2E2', '#FECDD3', // Soft Rose
+          '#FCD34D', '#FBBF24', '#F59E0B', // Gold/Yellow
+          '#38BDF8', '#7DD3FC'  // Sky Blue
+        ];
+        return colors[Math.floor(Math.random() * colors.length)];
+      }
+      update() {
+        this.y += this.speedY;
+        this.x += this.speedX;
+        this.rotation += this.rotSpeed;
+        
+        // Gravitasi halus untuk confetti saat naik tinggi
+        this.speedY += 0.08; 
+        
+        if (this.opacity <= 0.01) {
+          this.opacity = 0;
+        } else {
+          this.opacity -= 0.005;
+        }
+      }
+      draw() {
+        cctx.save();
+        cctx.translate(this.x, this.y);
+        cctx.rotate((this.rotation * Math.PI) / 180);
+        cctx.globalAlpha = this.opacity;
+
+        if (this.type === 'heart') {
+          // Menggambar Simbol Hati Menggunakan Jalur Path Bezier
+          cctx.fillStyle = this.color;
+          cctx.beginPath();
+          cctx.moveTo(0, 0);
+          cctx.bezierCurveTo(-this.size/2, -this.size/2, -this.size, 0, 0, this.size);
+          cctx.bezierCurveTo(this.size, 0, this.size/2, -this.size/2, 0, 0);
+          cctx.fill();
+        } else {
+          // Menggambar Confetti Persegi Panjang
+          cctx.fillStyle = this.color;
+          cctx.fillRect(-this.size / 2, -this.size / 2, this.size, this.size / 2);
+        }
+        cctx.restore();
+      }
+    }
+
+    function triggerCelebration() {
+      celebCanvas.classList.remove('hidden');
+      
+      // Inisialisasi partikel perayaan dalam jumlah banyak
+      for (let i = 0; i < 70; i++) {
+        celebrationParticles.push(new CelebParticle('confetti'));
+      }
+      for (let i = 0; i < 30; i++) {
+        celebrationParticles.push(new CelebParticle('heart'));
+      }
+
+      function animLoop() {
+        cctx.clearRect(0, 0, celebCanvas.width, celebCanvas.height);
+        
+        celebrationParticles.forEach((p, idx) => {
+          p.update();
+          p.draw();
+          if (p.opacity <= 0) {
+            celebrationParticles.splice(idx, 1);
+          }
+        });
+
+        if (celebrationParticles.length > 0) {
+          requestAnimationFrame(animLoop);
+        } else {
+          celebCanvas.classList.add('hidden');
+        }
+      }
+      animLoop();
+    }
+
+    // Event Klik tombol tersenyum
+    document.getElementById('btn-smile').addEventListener('click', () => {
+      // Sembunyikan tombol setelah diklik
+      document.getElementById('btn-smile').classList.add('hidden');
+      
+      // Jalankan animasi confetti & hati
+      triggerCelebration();
+
+      // Tampilkan doa penutup
+      const finalBlessing = document.getElementById('final-blessing');
+      finalBlessing.classList.remove('hidden');
+      finalBlessing.scrollIntoView({ behavior: 'smooth' });
+    });
+
+  </script>
 </body>
 </html>
